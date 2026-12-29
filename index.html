@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aar Raisatunnesa Hridika | IoT &amp; Robotics Portfolio</title>
+  <meta name="description" content="Personal portfolio of Aar Raisatunnesa Hridika — IoT &amp; Robotics Engineering student (4th Year, Term 2) at UFTB, researcher in Edge AI, smart healthcare, and environmental monitoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="nav-brand">ARH<span>.</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Research</a>
+        <a href="#achievements">Highlights</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content fade-up">
+          <div class="status-pill" id="hero-status">
+            <span class="pulse-dot"></span>
+            <span>Loading status...</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="hero-name">Aar Raisatunnesa Hridika</span>
+          </h1>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#publications" class="btn btn-secondary">Research &amp; Papers</a>
+            <a href="#" class="btn btn-ghost" id="cv-btn" download>Download CV</a>
+          </div>
+          <div class="hero-socials" id="hero-socials"></div>
+        </div>
+
+        <div class="hero-visual fade-up delay-1">
+          <div class="avatar-card glass">
+            <div class="avatar-ring">
+              <img src="assets/img/avatar.png" alt="Aar Raisatunnesa Hridika" id="hero-avatar" />
+              <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true">ARH</div>
+            </div>
+            <div class="mini-stats" id="hero-stats"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// 01. About</span>
+          <h2>About &amp; Academic Journey</h2>
+        </div>
+        <div class="about-grid">
+          <div class="glass card about-card" id="about-summary"></div>
+          <div class="glass card edu-card">
+            <h3>Education</h3>
+            <div id="education-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// 02. Tech Stack</span>
+          <h2>Skills &amp; Tools</h2>
+          <p class="section-sub">Core technologies I work with — ready to expand as new projects are added.</p>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// 03. Portfolio</span>
+          <h2>Featured Projects</h2>
+          <p class="section-sub">Search or filter by category. Click any card for technical details.</p>
+        </div>
+
+        <div class="project-controls">
+          <div class="search-wrap">
+            <input type="search" id="project-search" placeholder="Search projects, tech (e.g. ESP32, AI, AQI)..." aria-label="Search projects" />
+          </div>
+          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// 04. Research</span>
+          <h2>Research &amp; Publications</h2>
+          <p class="section-sub">Peer-reviewed conference and journal work in IoT, Edge AI, healthcare, and environment.</p>
+        </div>
+        <div class="pub-list" id="publications-list"></div>
+      </div>
+    </section>
+
+    <!-- Highlights / Achievements / Leadership -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// 05. Highlights</span>
+          <h2>Achievements &amp; Leadership</h2>
+          <p class="section-sub">Academic milestones, research recognition, and open slots for upcoming clubs &amp; awards.</p>
+        </div>
+        <div class="highlights-grid" id="highlights-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="glass card contact-card">
+          <div class="contact-content">
+            <span class="section-tag">// 06. Connect</span>
+            <h2>Let's Build &amp; Research Together</h2>
+            <p id="contact-note"></p>
+            <div class="contact-links" id="contact-links"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="footer-text">&copy; <span id="year"></span> Aar Raisatunnesa Hridika. Built with HTML, CSS &amp; JS.</p>
+      <a href="#home" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal glass">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
