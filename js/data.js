@@ -13,7 +13,7 @@ const portfolioData = {
     academicLine: "Level-4 Term-2 @ IoT & Robotics Engineering, UFTB",
     roleLine: "Edge AI, Smart Healthcare & Environmental IoT • Researcher",
     bio: "My primary focus is on Internet of Things (IoT), Edge AI, assistive healthcare systems, and smart environmental monitoring. I'm passionate about turning embedded hardware and machine learning into practical solutions for real-world challenges — and this portfolio is actively growing with new projects and research.",
-    avatar: "assets/img/avatar.jpg",
+    avatar: "assets/img/avatar.jpg?v=2",
     cvUrl: "assets/docs/Hridika_CV.pdf",
     goals: [
       "Advance research in IoT & Edge AI healthcare monitoring systems",
