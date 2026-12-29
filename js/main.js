@@ -5,7 +5,7 @@
 
   const $ = (sel) => document.querySelector(sel);
 
-  function escapeHtml(str) {
+  function esc(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -13,117 +13,59 @@
       .replace(/"/g, "&quot;");
   }
 
-  function showToast(message) {
-    const toast = $("#toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+  function showToast(msg) {
+    const container = $("#toast-container");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.innerHTML = `<i class="fa-solid fa-check" style="color: var(--accent-teal);"></i><span>${esc(msg)}</span>`;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 2800);
   }
 
-  function renderHeaderAndHero() {
-    $("#nav-brand").innerHTML = `${escapeHtml(data.personal.brand)}<span>.</span>`;
-    $("#hero-status").innerHTML = `<span class="pulse-dot"></span><span>${escapeHtml(data.personal.status)}</span>`;
+  function renderHeroAndStats() {
+    $("#nav-name").textContent = data.personal.name;
     $("#hero-name").textContent = data.personal.name;
-    $("#hero-role").textContent = data.personal.role;
-    $("#hero-bio").textContent = data.personal.bio;
-    $("#contact-note").textContent = data.personal.contactNote;
-    $("#year").textContent = new Date().getFullYear();
+    $("#photo-caption").textContent = data.personal.caption;
+    $("#hero-academic").textContent = data.personal.academicLine;
+    $("#hero-role").textContent = data.personal.roleLine;
+    $("#hero-tagline").textContent = data.personal.bio;
+    $("#hero-avatar").src = data.personal.avatar;
+    $("#current-year").textContent = new Date().getFullYear();
 
-    const cvBtn = $("#cv-btn");
-    if (data.personal.cvUrl) {
-      cvBtn.href = data.personal.cvUrl;
-      cvBtn.addEventListener("click", (e) => {
-        if (cvBtn.getAttribute("href").endsWith("Hridika_CV.pdf")) {
-          // Allow download if file exists; otherwise user can add it to assets/docs/
-        }
-      });
-    } else {
-      cvBtn.style.display = "none";
-    }
+    const cvBtn = $("#btn-download-cv");
+    if (data.personal.cvUrl) cvBtn.href = data.personal.cvUrl;
 
-    const avatarImg = $("#hero-avatar");
-    const avatarRing = avatarImg.closest(".avatar-ring");
-    avatarImg.src = data.personal.avatar;
-    avatarImg.addEventListener("error", () => {
-      avatarRing.classList.add("no-image");
-    });
+    $("#hero-goals").innerHTML = data.personal.goals
+      .map((g) => `<li><span class="arrow">&gt;</span><span>${esc(g)}</span></li>`)
+      .join("");
 
-    $("#hero-stats").innerHTML = data.personal.stats
+    $("#hero-tech-stack").innerHTML = data.personal.techStack
+      .map((t) => `<span class="tech-pill${t.muted ? " muted" : ""}">${esc(t.name)}</span>`)
+      .join("");
+
+    $("#stats-container").innerHTML = data.stats
       .map(
         (s) => `
-        <div class="stat-box">
-          <strong>${escapeHtml(s.value)}</strong>
-          <span>${escapeHtml(s.label)}</span>
-        </div>`
-      )
-      .join("");
-
-    const socialsHtml = data.socials
-      .map((item) => {
-        if (item.url) {
-          return `<a class="social-chip" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)} &nearr;</a>`;
-        }
-        return `<span class="social-chip placeholder" title="Add URL in js/data.js">${escapeHtml(item.label)}</span>`;
-      })
-      .join("");
-
-    $("#hero-socials").innerHTML = socialsHtml;
-    $("#contact-links").innerHTML = socialsHtml;
-  }
-
-  function renderAboutAndEducation() {
-    $("#about-summary").innerHTML = data.personal.aboutParagraphs
-      .map((p) => `<p>${escapeHtml(p)}</p>`)
-      .join("");
-
-    $("#education-list").innerHTML = data.education
-      .map(
-        (edu) => `
-        <div class="edu-item">
-          <h4>${escapeHtml(edu.degree)}</h4>
-          <div class="edu-meta">${escapeHtml(edu.institution)} · ${escapeHtml(edu.period)}</div>
-          <p>${escapeHtml(edu.details)}</p>
+        <div class="stat-box reveal">
+          <div class="stat-num">${esc(s.value)}</div>
+          <div class="stat-title">${esc(s.label)}</div>
         </div>`
       )
       .join("");
   }
 
-  function renderSkills() {
-    $("#skills-grid").innerHTML = data.skillCategories
+  function renderEducation() {
+    $("#education-timeline").innerHTML = data.education
       .map(
-        (cat) => `
-        <div class="glass card skill-card">
-          <h3>${escapeHtml(cat.title)}</h3>
-          <div class="tag-row">
-            ${cat.items
-              .map(
-                (item) =>
-                  `<span class="tag${item.muted ? " muted" : ""}">${escapeHtml(item.name)}</span>`
-              )
-              .join("")}
-          </div>
+        (e) => `
+        <div class="timeline-card reveal${e.placeholder ? " placeholder-card" : ""}">
+          <div class="timeline-meta">${esc(e.period)}</div>
+          <div class="timeline-title">${esc(e.degree)}</div>
+          <div class="timeline-inst">${esc(e.institution)}</div>
+          <p class="timeline-desc">${esc(e.details)}</p>
         </div>`
       )
       .join("");
-  }
-
-  function renderFilters() {
-    const container = $("#project-filters");
-    container.innerHTML = data.categories
-      .map(
-        (c) =>
-          `<button class="pill${c.id === activeCategory ? " active" : ""}" data-cat="${escapeHtml(c.id)}" role="tab" aria-selected="${c.id === activeCategory}">${escapeHtml(c.label)}</button>`
-      )
-      .join("");
-
-    container.querySelectorAll(".pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat;
-        renderFilters();
-        renderProjects();
-      });
-    });
   }
 
   function renderProjects() {
@@ -131,39 +73,40 @@
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = data.projects.filter((p) => {
-      const catMatch = activeCategory === "all" || p.category === activeCategory;
-      const textMatch =
+      const catOk = activeCategory === "all" || p.category === activeCategory;
+      const textOk =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
         p.summary.toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q));
-      return catMatch && textMatch;
+      return catOk && textOk;
     });
 
     if (!filtered.length) {
-      grid.innerHTML = `<div class="glass card empty-state">No projects matched your search. Try another keyword or filter.</div>`;
+      grid.innerHTML = `<div class="project-card" style="grid-column:1/-1;text-align:center;cursor:default;">No projects matched your search.</div>`;
       return;
     }
 
     grid.innerHTML = filtered
       .map(
         (p) => `
-        <article class="glass card project-card${p.placeholder ? " placeholder-card" : ""}" data-id="${escapeHtml(p.id)}" tabindex="0">
-          <div class="project-top">
-            <div>
-              <h3>${escapeHtml(p.title)}</h3>
-              <div class="project-subtitle">${escapeHtml(p.subtitle)}</div>
-            </div>
-            <span class="project-badge">${escapeHtml(p.badge)}</span>
+        <article class="project-card${p.placeholder ? " placeholder-card" : ""}" data-id="${esc(p.id)}" tabindex="0">
+          <div class="project-card-top">
+            <div class="project-icon-box"><i class="${esc(p.icon)}"></i></div>
+            <span class="project-badge">${esc(p.badge)}</span>
           </div>
-          <p class="project-summary">${escapeHtml(p.summary)}</p>
-          <div class="tag-row">
-            ${p.tags.map((t) => `<span class="tag${p.placeholder ? " muted" : ""}">${escapeHtml(t)}</span>`).join("")}
+          <div>
+            <h3 class="project-title">${esc(p.title)}</h3>
+            <div class="project-subtitle">${esc(p.subtitle)}</div>
           </div>
-          <div class="project-footer">
-            <span>View details</span>
-            <span>&rarr;</span>
+          <p class="project-summary">${esc(p.summary)}</p>
+          <div class="project-tags">
+            ${p.tags.map((t) => `<span class="tech-pill${p.placeholder ? " muted" : ""}">${esc(t)}</span>`).join("")}
+          </div>
+          <div class="project-card-footer">
+            <span>VIEW DETAILS</span>
+            <i class="fa-solid fa-arrow-right"></i>
           </div>
         </article>`
       )
@@ -171,8 +114,8 @@
 
     grid.querySelectorAll(".project-card").forEach((card) => {
       const open = () => {
-        const project = data.projects.find((p) => p.id === card.dataset.id);
-        if (project) openModal(project);
+        const proj = data.projects.find((x) => x.id === card.dataset.id);
+        if (proj) openModal(proj);
       };
       card.addEventListener("click", open);
       card.addEventListener("keydown", (e) => {
@@ -185,32 +128,32 @@
   }
 
   function renderPublications() {
-    $("#publications-list").innerHTML = data.publications
+    $("#publications-container").innerHTML = data.publications
       .map(
         (pub, idx) => `
-        <article class="glass card pub-card">
-          <div class="pub-venue">${escapeHtml(pub.venue)}</div>
-          <h3>${escapeHtml(pub.title)}</h3>
-          <div class="pub-authors">${escapeHtml(pub.authors)}</div>
-          <p class="pub-abstract">${escapeHtml(pub.abstract)}</p>
+        <article class="publication-card reveal">
+          <div class="pub-venue">${esc(pub.venue)}</div>
+          <h3 class="pub-title">${esc(pub.title)}</h3>
+          <div class="pub-authors">${esc(pub.authors)}</div>
+          <p class="pub-abstract">${esc(pub.abstract)}</p>
           <div class="pub-actions">
             ${
               pub.link
-                ? `<a href="${escapeHtml(pub.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${escapeHtml(pub.linkLabel || "View Paper")} &nearr;</a>`
+                ? `<a href="${esc(pub.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-auto"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${esc(pub.linkLabel || "VIEW PAPER")}</a>`
                 : ""
             }
-            <button type="button" class="btn btn-secondary btn-sm copy-bibtex" data-idx="${idx}">Copy BibTeX</button>
+            <button type="button" class="btn btn-dark-outline btn-auto copy-bib" data-idx="${idx}"><i class="fa-regular fa-copy"></i> COPY BIBTEX</button>
           </div>
         </article>`
       )
       .join("");
 
-    document.querySelectorAll(".copy-bibtex").forEach((btn) => {
+    document.querySelectorAll(".copy-bib").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const pub = data.publications[Number(btn.dataset.idx)];
         try {
           await navigator.clipboard.writeText(pub.bibtex);
-          showToast("BibTeX citation copied!");
+          showToast("BibTeX citation copied to clipboard!");
         } catch {
           showToast("Could not copy automatically.");
         }
@@ -218,51 +161,84 @@
     });
   }
 
-  function renderHighlights() {
-    $("#highlights-grid").innerHTML = data.highlights
+  function renderVolunteeringAndAwards() {
+    $("#volunteering-container").innerHTML = data.volunteering
       .map(
-        (h) => `
-        <article class="glass card highlight-card${h.placeholder ? " placeholder-card" : ""}">
-          <div class="highlight-type">${escapeHtml(h.type)}</div>
-          <h3>${escapeHtml(h.title)}</h3>
-          <p>${escapeHtml(h.description)}</p>
+        (v) => `
+        <article class="volunteer-card reveal${v.placeholder ? " placeholder-card" : ""}">
+          <div class="card-meta">${esc(v.meta)}</div>
+          <h3>${esc(v.title)}</h3>
+          <div class="card-org">${esc(v.org)}</div>
+          <p>${esc(v.description)}</p>
+        </article>`
+      )
+      .join("");
+
+    $("#awards-container").innerHTML = data.awards
+      .map(
+        (a) => `
+        <article class="award-card reveal${a.placeholder ? " placeholder-card" : ""}">
+          <div class="card-meta">${esc(a.meta)}</div>
+          <h3>${esc(a.title)}</h3>
+          <div class="card-org">${esc(a.org)}</div>
+          <p>${esc(a.description)}</p>
         </article>`
       )
       .join("");
   }
 
-  function openModal(project) {
-    const modal = $("#project-modal");
-    const links = [];
-    if (project.github) {
-      links.push(`<a href="${escapeHtml(project.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Repo &nearr;</a>`);
+  function renderContactAndFooter() {
+    $("#contact-info-list").innerHTML = data.contact
+      .map((c) => {
+        const inner = `
+          <div class="contact-icon"><i class="${esc(c.icon)}"></i></div>
+          <div>
+            <div class="contact-item-label">${esc(c.label)}</div>
+            <div class="contact-item-value">${esc(c.value)}</div>
+          </div>`;
+        if (c.url) {
+          return `<a class="contact-item-card" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+        }
+        return `<div class="contact-item-card${c.placeholder ? " placeholder-card" : ""}">${inner}</div>`;
+      })
+      .join("");
+
+    $("#footer-links").innerHTML = data.footerLinks
+      .map(
+        (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><i class="${esc(l.icon)}"></i> ${esc(l.label)}</a>`
+      )
+      .join("");
+  }
+
+  function openModal(proj) {
+    const actions = [];
+    if (proj.github) {
+      actions.push(`<a href="${esc(proj.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-auto"><i class="fa-brands fa-github"></i> GITHUB REPO</a>`);
     }
-    if (project.paper) {
-      links.push(`<a href="${escapeHtml(project.paper)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Paper &nearr;</a>`);
+    if (proj.paper) {
+      actions.push(`<a href="${esc(proj.paper)}" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-auto"><i class="fa-solid fa-book-bookmark"></i> VIEW PAPER</a>`);
     }
 
-    $("#modal-body").innerHTML = `
-      <span class="project-badge">${escapeHtml(project.badge)}</span>
-      <h3 id="modal-title" style="margin-top:0.65rem;">${escapeHtml(project.title)}</h3>
-      <div class="modal-sub">${escapeHtml(project.subtitle)}</div>
-      <p>${escapeHtml(project.fullDescription)}</p>
-      <ul>
-        ${project.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-      </ul>
-      <div class="tag-row">
-        ${project.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+    $("#modal-project-details").innerHTML = `
+      <span class="project-badge">${esc(proj.badge)}</span>
+      <h3>${esc(proj.title)}</h3>
+      <div class="project-subtitle">${esc(proj.subtitle)}</div>
+      <p>${esc(proj.fullDescription)}</p>
+      <ul>${proj.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+      <div class="project-tags" style="margin-bottom:1.15rem;">
+        ${proj.tags.map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}
       </div>
-      ${links.length ? `<div class="modal-links">${links.join("")}</div>` : ""}
+      ${actions.length ? `<div style="display:flex;flex-wrap:wrap;gap:0.6rem;">${actions.join("")}</div>` : ""}
     `;
-
-    modal.classList.add("open");
+    const modal = $("#project-modal");
+    modal.classList.add("active");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
     const modal = $("#project-modal");
-    modal.classList.remove("open");
+    modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
@@ -273,7 +249,16 @@
       renderProjects();
     });
 
-    $("#modal-close").addEventListener("click", closeModal);
+    document.querySelectorAll(".filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProjects();
+      });
+    });
+
+    $("#modal-close-btn").addEventListener("click", closeModal);
     $("#project-modal").addEventListener("click", (e) => {
       if (e.target.id === "project-modal") closeModal();
     });
@@ -281,26 +266,62 @@
       if (e.key === "Escape") closeModal();
     });
 
-    const toggle = $("#nav-toggle");
-    const links = $("#nav-links");
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+    $("#contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showToast("Add your email in js/data.js or reach out on LinkedIn!");
+      e.target.reset();
     });
-    links.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    });
+
+    const btt = $("#back-to-top");
+    window.addEventListener(
+      "scroll",
+      () => {
+        btt.classList.toggle("show", window.scrollY > 400);
+      },
+      { passive: true }
+    );
+    btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Active nav highlight on scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-tab-link, .quick-nav-pill");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              const href = link.getAttribute("href");
+              link.classList.toggle("active", href === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((s) => observer.observe(s));
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    const revIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            revIO.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => revIO.observe(el));
   }
 
-  renderHeaderAndHero();
-  renderAboutAndEducation();
-  renderSkills();
-  renderFilters();
+  renderHeroAndStats();
+  renderEducation();
   renderProjects();
   renderPublications();
-  renderHighlights();
+  renderVolunteeringAndAwards();
+  renderContactAndFooter();
   bindEvents();
 })();
