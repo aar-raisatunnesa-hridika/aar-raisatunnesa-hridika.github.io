@@ -13,7 +13,7 @@ const portfolioData = {
     status: "4th Year · Term 2 · IoT & Robotics Engineering",
     role: "IoT & Robotics Engineering Student | Edge AI & Smart Systems Researcher",
     bio: "Undergraduate researcher in the Department of Internet of Things & Robotics Engineering at the University of Frontier Technology, Bangladesh (UFTB). Focused on building affordable, real-world IoT, Edge AI, smart healthcare, and environmental monitoring systems.",
-    avatar: "https://avatars.githubusercontent.com/u/171263419?v=4",
+    avatar: "assets/img/avatar.jpg",
     cvUrl: "assets/docs/Hridika_CV.pdf", // Place your CV PDF here (optional)
     stats: [
       { value: "4-2", label: "Year · Term" },
