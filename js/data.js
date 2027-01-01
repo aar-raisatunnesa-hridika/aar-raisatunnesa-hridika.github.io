@@ -156,15 +156,20 @@ const portfolioData = {
 }`
     },
     {
-      venue: "JOURNAL OF COMPUTER SCIENCE & TECHNOLOGICAL ENQUIRY • REVIEW PAPER",
-      title: "IoT and AI-Based Air Quality Monitoring, Prediction, and Localized Purification Systems in Developing Countries: A Review",
-      authors: "Co-authored by Aar Raisatunnesa Hridika (full author list can be added)",
-      abstract: "A comprehensive review exploring how low-cost IoT sensor networks, AI/ML-driven AQI forecasting, and localized purification systems can be combined to combat urban air pollution in developing regions.",
-      link: "",
-      linkLabel: "",
-      bibtex: `@article{hridika_aqi_review,
-  title   = {IoT and AI-Based Air Quality Monitoring, Prediction, and Localized Purification Systems in Developing Countries: A Review},
-  journal = {Journal of Computer Science and Technological Enquiry}
+      venue: "JCSTE • VOL. 2, ISSUE 2 (2026) • PUBLISHED REVIEW PAPER",
+      title: "IoT and AI-Based Air Quality Monitoring, Prediction, and Localized Purification Systems in Developing Countries: A Review (2018–2026)",
+      authors: "MD Rakib Hassan Dipu, Aar Raisatunnesa Hridika (Supervisor: Md. Ashiqussalehin)",
+      abstract: "A comprehensive review exploring how low-cost IoT sensor networks, AI/ML-driven AQI forecasting, and localized purification systems can be combined to combat urban air pollution in developing regions (2018–2026).",
+      link: "https://journals.noesispub.com/index.php/jcste/article/view/172",
+      linkLabel: "READ PAPER (JCSTE)",
+      bibtex: `@article{dipu2026jcste_aqi,
+  author  = {Dipu, MD Rakib Hassan and Hridika, Aar Raisatunnesa},
+  title   = {IoT and AI-Based Air Quality Monitoring, Prediction, and Localized Purification Systems in Developing Countries: A Review (2018--2026)},
+  journal = {Journal of Computer Science and Technological Enquiry (JCSTE)},
+  volume  = {2},
+  number  = {2},
+  year    = {2026},
+  url     = {https://journals.noesispub.com/index.php/jcste/article/view/172}
 }`
     }
   ],
